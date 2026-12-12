@@ -127,10 +127,10 @@ export default function ClientDetailsPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-room-purple">
                 Карточка клиента
               </p>
-              <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-[38px]">
+              <h1 className="mt-3 break-words text-3xl font-semibold tracking-tight sm:text-[38px]">
                 {client.name}
               </h1>
-              <p className="mt-3 text-sm text-room-muted">
+              <p className="mt-3 break-words text-sm text-room-muted">
                 {client.niche || "Ниша не указана"}
               </p>
             </div>
@@ -139,7 +139,7 @@ export default function ClientDetailsPage() {
           <section className="rounded-2xl border border-room-line bg-white p-5 shadow-soft sm:p-7">
             <h2 className="text-sm font-semibold">О проекте</h2>
             {client.description && (
-              <p className="mt-3 max-w-3xl whitespace-pre-wrap text-sm leading-6 text-room-muted">
+              <p className="mt-3 max-w-3xl break-words whitespace-pre-wrap text-sm leading-6 text-room-muted">
                 {client.description}
               </p>
             )}
@@ -201,9 +201,9 @@ export default function ClientDetailsPage() {
               count={tasks.length}
             >
               {tasks.map((task) => (
-                <li className="rounded-xl bg-room-canvas p-3" key={task.id}>
-                  <p className="text-xs font-semibold">{task.title}</p>
-                  <p className="mt-1 text-[11px] text-room-muted">
+                <li className="min-w-0 rounded-xl bg-room-canvas p-3" key={task.id}>
+                  <p className="break-words text-xs font-semibold">{task.title}</p>
+                  <p className="mt-1 break-words text-[11px] text-room-muted">
                     {taskStatusLabel(task.status)} ·{" "}
                     {formatDateTime(task.deadline)}
                   </p>
@@ -217,9 +217,9 @@ export default function ClientDetailsPage() {
               count={posts.length}
             >
               {posts.map((post) => (
-                <li className="rounded-xl bg-room-canvas p-3" key={post.id}>
-                  <p className="text-xs font-semibold">{post.title}</p>
-                  <p className="mt-1 text-[11px] text-room-muted">
+                <li className="min-w-0 rounded-xl bg-room-canvas p-3" key={post.id}>
+                  <p className="break-words text-xs font-semibold">{post.title}</p>
+                  <p className="mt-1 break-words text-[11px] text-room-muted">
                     {formatDateTime(post.scheduled_at)} · {postStatusLabel(post.status)}
                   </p>
                 </li>
@@ -232,8 +232,8 @@ export default function ClientDetailsPage() {
               count={reports.length}
             >
               {reports.map((report) => (
-                <li className="rounded-xl bg-room-canvas p-3" key={report.id}>
-                  <p className="text-xs font-semibold">
+                <li className="min-w-0 rounded-xl bg-room-canvas p-3" key={report.id}>
+                  <p className="break-words text-xs font-semibold">
                     {formatDate(report.period_start)} — {formatDate(report.period_end)}
                   </p>
                   <p className="mt-1 text-[11px] text-room-muted">
@@ -259,11 +259,11 @@ function Detail({
   value: string | null;
 }) {
   return (
-    <div className="flex items-start gap-2.5">
+    <div className="flex min-w-0 items-start gap-2.5">
       <Icon aria-hidden="true" className="mt-0.5 text-room-purple" size={15} />
-      <div>
+      <div className="min-w-0">
         <dt className="text-xs text-room-muted">{label}</dt>
-        <dd className="mt-1 text-sm">{value || "Не указано"}</dd>
+        <dd className="mt-1 break-words text-sm">{value || "Не указано"}</dd>
       </div>
     </div>
   );
@@ -283,7 +283,7 @@ function RelatedList({
   children: ReactNode;
 }) {
   return (
-    <article className="rounded-2xl border border-room-line bg-white p-5 shadow-soft">
+    <article className="min-w-0 rounded-2xl border border-room-line bg-white p-5 shadow-soft">
       <header className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
           <Icon aria-hidden="true" className="text-room-purple" size={17} />
@@ -294,7 +294,7 @@ function RelatedList({
         </span>
       </header>
       {count ? (
-        <ul className="mt-4 space-y-2">{children}</ul>
+        <ul className="mt-4 min-w-0 space-y-2">{children}</ul>
       ) : (
         <p className="mt-4 text-xs leading-5 text-room-muted">{emptyText}</p>
       )}

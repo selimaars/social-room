@@ -287,7 +287,7 @@ export default function TasksPage() {
       ) : (
         <section aria-label="Колонки доски задач" className="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
           {groupedTasks.map(({ status, title, icon: Icon, color, tasks: columnTasks }) => (
-            <article className="min-h-64 rounded-2xl border border-room-line bg-white p-4 shadow-soft" key={status}>
+            <article className="min-h-64 min-w-0 rounded-2xl border border-room-line bg-white p-4 shadow-soft" key={status}>
               <header className="flex items-center justify-between gap-3 border-b border-room-line pb-4">
                 <div className="flex items-center gap-2.5">
                   <span className={`flex size-8 items-center justify-center rounded-lg ${color} text-room-ink`}>
@@ -300,7 +300,7 @@ export default function TasksPage() {
                 </span>
               </header>
               {columnTasks.length ? (
-                <ul className="space-y-3 pt-4">
+                <ul className="min-w-0 space-y-3 pt-4">
                   {columnTasks.map((task) => {
                     const overdue =
                       task.status !== "done" &&
@@ -308,9 +308,9 @@ export default function TasksPage() {
                       new Date(task.deadline).getTime() < Date.now();
                     const clientName = clients.find((client) => client.id === task.client_id)?.name;
                     return (
-                      <li className="rounded-xl border border-room-line p-3" key={task.id}>
+                      <li className="min-w-0 rounded-xl border border-room-line p-3" key={task.id}>
                         <div className="flex items-start justify-between gap-2">
-                          <h3 className="text-xs font-semibold leading-5">{task.title}</h3>
+                          <h3 className="min-w-0 break-words text-xs font-semibold leading-5">{task.title}</h3>
                           <div className="flex shrink-0">
                             <button aria-label={`Изменить ${task.title}`} className="rounded-md p-1.5 text-room-muted hover:bg-room-canvas" onClick={() => openEditForm(task)} type="button">
                               <Pencil aria-hidden="true" size={14} />
@@ -320,12 +320,12 @@ export default function TasksPage() {
                             </button>
                           </div>
                         </div>
-                        {task.description && <p className="mt-2 line-clamp-3 text-[11px] leading-4 text-room-muted">{task.description}</p>}
+                        {task.description && <p className="mt-2 line-clamp-3 break-words text-[11px] leading-4 text-room-muted">{task.description}</p>}
                         <div className="mt-3 flex flex-wrap items-center gap-1.5">
                           <span className={`rounded-full px-2 py-1 text-[9px] font-medium ${priorityStyles[task.priority]}`}>
                             Приоритет: {priorityLabels[task.priority]}
                           </span>
-                          {clientName && <span className="rounded-full bg-room-canvas px-2 py-1 text-[9px] text-room-muted">{clientName}</span>}
+                          {clientName && <span className="min-w-0 break-words rounded-full bg-room-canvas px-2 py-1 text-[9px] text-room-muted">{clientName}</span>}
                         </div>
                         <p className={`mt-2 text-[10px] ${overdue ? "font-semibold text-red-700" : "text-room-muted"}`}>
                           {overdue ? "Просрочено · " : "Срок · "}{formatDateTime(task.deadline)}

@@ -326,7 +326,7 @@ export default function ClientsPage() {
         >
           {visibleClients.map((client) => (
             <article
-              className="rounded-2xl border border-room-line bg-white p-5 shadow-soft"
+              className="min-w-0 rounded-2xl border border-room-line bg-white p-5 shadow-soft"
               key={client.id}
             >
               <div className="flex items-start justify-between gap-3">
@@ -361,7 +361,7 @@ export default function ClientsPage() {
                 )}
                 {client.contact_name && <p>{client.contact_name}</p>}
                 {client.contact_info && (
-                  <p className="flex items-center gap-2">
+                  <p className="flex min-w-0 items-center gap-2 break-all">
                     <Mail aria-hidden="true" size={14} />
                     {client.contact_info}
                   </p>
