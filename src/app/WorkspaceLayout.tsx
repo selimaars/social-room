@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
+import { useAuth } from "../features/auth/AuthProvider";
 
 type NavigationItem = {
   label: string;
@@ -160,6 +161,7 @@ function NavigationSidebar({
 export default function WorkspaceLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const { user } = useAuth();
   const title =
     pageTitles[pathname] ??
     (pathname.startsWith("/clients/") ? "Карточка клиента" : "Раздел");
@@ -207,8 +209,11 @@ export default function WorkspaceLayout() {
             </p>
           </div>
           <div className="ml-auto flex items-center gap-2 rounded-full border border-room-line bg-white px-3 py-1.5 text-xs font-medium text-room-muted">
-            <span className="size-2 rounded-full bg-room-yellow" />
-            Данные не подключены
+            <span className="size-2 rounded-full bg-room-mint-strong" />
+            <span className="hidden max-w-48 truncate sm:inline">
+              {user?.email ?? "Сессия активна"}
+            </span>
+            <span className="sm:hidden">Сессия активна</span>
           </div>
         </header>
 
