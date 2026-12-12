@@ -47,9 +47,12 @@ export default function ClientDetailsPage() {
           .from("clients")
           .select("*")
           .eq("id", clientId)
-          .single();
+          .maybeSingle();
         if (clientError) {
           throw clientError;
+        }
+        if (!clientData) {
+          throw new Error("Клиент не найден или у вас нет доступа.");
         }
 
         const [taskResult, postResult, reportResult] = await Promise.all([

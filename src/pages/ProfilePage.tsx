@@ -31,9 +31,12 @@ export default function ProfilePage() {
           .from("profiles")
           .select("full_name")
           .eq("id", userId)
-          .single();
+          .maybeSingle();
         if (profileError) {
           throw profileError;
+        }
+        if (!data) {
+          throw new Error("Профиль не найден. Выйдите и войдите снова.");
         }
         if (active) {
           setFullName(data.full_name);
